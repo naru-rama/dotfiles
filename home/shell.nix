@@ -93,9 +93,9 @@ in
 
       format = lib.concatStrings [
         "$os"
+        "$hostname"
         # Modules that import this one add their own env_var.<NAME>
         "$env_var"
-        "$hostname"
         "$directory"
         "$git_branch"
         "$git_status"
