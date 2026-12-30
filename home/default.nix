@@ -104,7 +104,6 @@
     enable = true;
     profiles.default = {
       isActive = true;
-      isService = true;
       setDockerHost = true;
       settings = {
         # Same as the default, but without runtime Colima treats this file as empty and starts with defaults
@@ -126,6 +125,9 @@
       };
     };
   };
+
+  # colima start would try to rewrite colima.yaml, a read-only link
+  home.sessionVariables.COLIMA_SAVE_CONFIG = "false";
 
   # Colima forwards ports the VM listens on for all interfaces (docker run -p, ...) to all
   # interfaces on the Mac, exposing them to the LAN. Colima has no setting for this, so a lima override
