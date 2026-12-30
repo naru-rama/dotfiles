@@ -108,7 +108,7 @@ and `wr name` (`workmux remove`).
 - In a git checkout, Nix doesn't see new files until they are `git add`ed
 - For the versions of terraform, kubectl, kustomize and so on, put a `mise.toml` in the repo.
   The defaults for repos that don't pin them are in `programs.mise` in `home/default.nix`
-- Ports in the Colima VM (`docker run -p`, the k3s API) listen only on the Mac's localhost and can't be reached from the LAN
+- Ports in the Colima VM (`docker run -p`) listen only on the Mac's localhost and can't be reached from the LAN
   (Colima exposes them to the LAN by default; the lima override in `home/default.nix` changes that. Restart the VM after changing it)
 - After changing the Colima settings (CPU, memory, ...), run `colima stop` after `install.sh`, then
   `launchctl kickstart -k gui/$(id -u)/org.nix-community.home.colima-default` to start it with the new settings

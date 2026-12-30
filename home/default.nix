@@ -32,9 +32,6 @@
     # nvim language servers (gopls and terraform-ls come from mise)
     yaml-language-server
     helm-ls
-    nerd-fonts.jetbrains-mono
-    hackgen-font
-    plemoljp-nf
     # snacks.nvim uses these to show Mermaid diagrams and images in Markdown
     imagemagick
     # Nix's mermaid-cli ships no browser on macOS, so it uses Chrome installed with Homebrew
@@ -126,12 +123,11 @@
         ];
         # For hot reload in containers
         mountInotify = true;
-        kubernetes.enabled = true;
       };
     };
   };
 
-  # Colima forwards ports the VM listens on for all interfaces (the k3s API, docker run -p, ...) to all
+  # Colima forwards ports the VM listens on for all interfaces (docker run -p, ...) to all
   # interfaces on the Mac, exposing them to the LAN. Colima has no setting for this, so a lima override
   # binds them to localhost (its rules take precedence over Colima's)
   home.file."${config.services.colima.colimaHomeDir}/_lima/_config/override.yaml".text = ''
